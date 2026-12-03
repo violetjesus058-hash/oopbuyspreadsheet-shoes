@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Oopbuy Spreadsheet Shoes"
+    },
+    {
+      "path": "/fit-guide",
+      "title": "Size and fit"
+    },
+    {
+      "path": "/style-guide",
+      "title": "Style notes"
+    },
+    {
+      "path": "/shipping-guide",
+      "title": "Shoe shipping"
+    },
+    {
+      "path": "/guide",
+      "title": "First agent order"
+    },
+    {
+      "path": "/about",
+      "title": "About and contact"
+    },
+    {
+      "path": "/privacy-policy",
+      "title": "Privacy policy"
+    }
+  ]
+}

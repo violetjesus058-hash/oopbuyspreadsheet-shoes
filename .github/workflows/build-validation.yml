@@ -39,3 +39,5 @@ jobs:
           test -f .vitepress/dist/index.html
           test -f .vitepress/dist/favicon.ico
           test -f .vitepress/dist/favicon.png
+      - name: Check routes, metadata and product links
+        run: python3 scripts/check_site.py

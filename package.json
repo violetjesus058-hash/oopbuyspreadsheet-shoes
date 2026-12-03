@@ -1,7 +1,7 @@
 {
-  "name": "oopbuyspreadsheet-withqc",
+  "name": "oopbuyspreadsheet-shoes",
   "version": "1.0.0",
-  "description": "Oopbuy spreadsheet with a QC photo guide for 2027: what to check on clothing, sneakers, bags and watches, a printable checklist and category shortcuts to start shopping.",
+  "description": "An independent English footwear handbook covering shoe fit, styling, shopping agents and international shipping.",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",
