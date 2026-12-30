@@ -4,7 +4,7 @@ import { useData } from 'vitepress';
 import dataset from './data/shoes-release-snapshot.json';
 import { productRel, discord, communityRel } from './site-data.js';
 import { referencePrice, approxUsd, parentTarget } from './style-preview-logic.mjs';
-import { parentStyles, resolveStyle, galleryImages, relatedCards, styleDetailUrl, safeReturnPath } from './shoe-detail-logic.mjs';
+import { parentStyles, resolveStyle, galleryImages, relatedCards, styleDetailUrl, safeReturnPath, cleanDetailLocation } from './shoe-detail-logic.mjs';
 import { guideHref } from './internal-navigation.mjs';
 import { qcImages, qcSummary } from './qc-reference-logic.mjs';
 import ShoeQcGallery from './ShoeQcGallery.vue';
@@ -46,16 +46,21 @@ function readingHref(path) {
   return guideHref(path, product.value, current.value, returnPath.value) || path;
 }
 
+// Deep links may carry ?style= and ?from=; show the short parent route in the address bar.
+function cleanAddress() {
+  if (!window.location.search) return;
+  const clean = cleanDetailLocation(window.location.pathname, window.location.hash);
+  if (clean) window.history.replaceState(window.history.state, '', clean);
+}
 function loadQuery() {
   const query = new URLSearchParams(window.location.search);
   selectedId.value = resolveStyle(dataset.cards, product.value?.productId, query.get('style'))?.cardId || '';
   returnPath.value = safeReturnPath(query.get('from'));
+  cleanAddress();
 }
 function selectStyle(card) {
   selectedId.value = card.cardId;
-  const url = new URL(window.location.href);
-  url.searchParams.set('style', card.cardId);
-  window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  cleanAddress();
 }
 function imageFailed(url) {
   failedImages.value = new Set([...failedImages.value, url]);

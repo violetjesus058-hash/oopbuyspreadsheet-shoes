@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { after, test } from 'node:test';
 import {
   productPath, styleDetailUrl, parentStyles, resolveStyle,
-  galleryImages, relatedCards, safeReturnPath,
+  galleryImages, relatedCards, safeReturnPath, cleanDetailLocation,
 } from '../.vitepress/theme/shoe-detail-logic.mjs';
 import { parentTarget } from '../.vitepress/theme/style-preview-logic.mjs';
 
@@ -37,6 +37,20 @@ test('real dataset contains exactly 39 canonical parents and 838 distinct styles
     assert.equal(productPath(parent), `/shoes/${parent.weidianId}`);
     assert.equal(parentStyles(cards, parent.productId).length, parent.styleCount);
   }
+});
+
+test('detail address bar collapses style and from queries to the short parent route', () => {
+  const card = cards[0];
+  const short = productPath(productsById[card.productId]);
+  const href = `${styleDetailUrl(card, productsById)}&from=${encodeURIComponent('/style-preview?page=2#full-pilot-results')}`;
+  const url = new URL(href, 'https://oopbuyspreadsheet-shoes.com');
+  assert.equal(cleanDetailLocation(url.pathname, url.hash), short);
+  assert.equal(cleanDetailLocation(url.pathname, '#item-qc'), `${short}#item-qc`);
+  assert.equal(cleanDetailLocation(url.pathname, '#bad hash'), short);
+  assert.equal(cleanDetailLocation('/fit-guide', ''), null);
+  assert.equal(cleanDetailLocation('/shoes/abc', ''), null);
+  assert.equal(cleanDetailLocation('/shoes/12/34', ''), null);
+  assert.equal(cleanDetailLocation(undefined, ''), null);
 });
 
 test('productPath rejects mismatched, nonnumeric, and malformed parent IDs', () => {

@@ -84,6 +84,15 @@ export function relatedCards(products, cards, currentProduct, limit = 4) {
   return groups.flat().slice(0, count);
 }
 
+/**
+ * The address bar keeps the short parent route. Style and return context are read
+ * from the query on arrival, then dropped so copied links stay shareable.
+ */
+export function cleanDetailLocation(pathname, hash = '') {
+  if (typeof pathname !== 'string' || !/^\/shoes\/\d+$/.test(pathname)) return null;
+  return typeof hash === 'string' && /^#[A-Za-z][\w-]*$/.test(hash) ? `${pathname}${hash}` : pathname;
+}
+
 /** Only known local list/update/guide routes may be used as a return destination. */
 export function safeReturnPath(value) {
   if (typeof value !== 'string' || value.length > 2048 || !value.startsWith('/') ||
