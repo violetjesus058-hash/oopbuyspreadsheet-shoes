@@ -19,10 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SHOES_RELEASE_CANDIDATE: ${{ runner.temp }}/shoes-release-candidate.json
       SHOES_CF_PAGES_PROJECT: ${{ vars.SHOES_CF_PAGES_PROJECT }}
     steps:
       - uses: actions/checkout@v4
+      - name: Set candidate path from the runner temp directory
+        shell: bash
+        run: echo "SHOES_RELEASE_CANDIDATE=$RUNNER_TEMP/shoes-release-candidate.json" >> "$GITHUB_ENV"
       - uses: pnpm/action-setup@v4
         with:
           version: 10.15.1
@@ -64,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: footwear-candidate-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/shoes-release-candidate.json
+          path: ${{ env.SHOES_RELEASE_CANDIDATE }}
           retention-days: 30
       - name: Deploy the tested footwear output
         if: steps.prepare.outputs.changed == 'true'
