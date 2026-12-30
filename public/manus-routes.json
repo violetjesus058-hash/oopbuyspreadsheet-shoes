@@ -6,7 +6,7 @@
     },
     {
       "path": "/fit-guide",
-      "title": "Size and fit"
+      "title": "Size & fit"
     },
     {
       "path": "/style-guide",
@@ -14,19 +14,59 @@
     },
     {
       "path": "/shipping-guide",
-      "title": "Shoe shipping"
+      "title": "Shipping guide"
     },
     {
       "path": "/guide",
-      "title": "First agent order"
+      "title": "Your first agent order"
     },
     {
       "path": "/about",
-      "title": "About and contact"
+      "title": "About & contact"
     },
     {
       "path": "/privacy-policy",
       "title": "Privacy policy"
+    },
+    {
+      "path": "/style-preview",
+      "title": "Footwear style index"
+    },
+    {
+      "path": "/new-arrivals",
+      "title": "New arrivals & catalogue updates"
+    },
+    {
+      "path": "/shoes/7874051689",
+      "title": "Nike AF1 Low '07 Shoes"
+    },
+    {
+      "path": "/shoes/7874063629",
+      "title": "Nike Max Plus TN Shoes"
+    },
+    {
+      "path": "/shoes/7876977410",
+      "title": "Yeezy Slippers"
+    },
+    {
+      "path": "/shoes/7877121770",
+      "title": "Bape Shoes"
+    },
+    {
+      "path": "/shoes/7876922630",
+      "title": "NB 9060 Shoes"
+    },
+    {
+      "path": "/shoes/7874099663",
+      "title": "Timberland Boots"
+    },
+    {
+      "path": "/shoes/7873953503",
+      "title": "Nike Football Boots"
+    },
+    {
+      "path": "/shoes/7874050353",
+      "title": "Burberry Slippers"
     }
   ]
 }

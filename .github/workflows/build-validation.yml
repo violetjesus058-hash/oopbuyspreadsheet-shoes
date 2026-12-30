@@ -31,6 +31,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Test catalogue and release rules
+        run: pnpm test
       - name: Build site
         run: pnpm run build
       - name: Verify deployment artifacts

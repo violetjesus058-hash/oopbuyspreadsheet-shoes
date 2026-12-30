@@ -29,12 +29,12 @@ export const faq = [
   {
     question: "Does this website sell shoes?",
     answer:
-      "No. Oopbuy Spreadsheet Shoes is an independent footwear guide and navigation site. We do not sell products, take payments or manage shopping-agent orders. Browse links open a separate product directory with Oopbuy selected for the buying links.",
+      "No. Oopbuy Spreadsheet Shoes is an independent footwear guide and navigation site. Browse photos, styles, size notes and related items here. Only the optional agent link at the end of an item detail opens Oopbuy; we do not take payments or manage orders.",
   },
   {
-    question: "Does selecting Oopbuy change which shoes are available?",
+    question: "Why do different style cards belong to the same item?",
     answer:
-      "No. The platform parameter selects the buying-link platform on the external directory. It does not prove that a seller has stock or that Oopbuy offers a particular service. Confirm availability and restrictions before ordering.",
+      "Each card represents one supplied style. Several styles can share one parent item, so you can switch images and compare them on the same detail page. If you later open the agent, all those styles use the same item link; choose your style and size again there.",
   },
   {
     question: "Should I buy my usual shoe size?",
@@ -44,7 +44,7 @@ export const faq = [
   {
     question: "Can I view real QC photos here?",
     answer:
-      "No. The linked directory currently has no usable QC-photo data. This site explains what to check, but the photographs on our pages are illustrative editorial images, not warehouse QC photos or evidence for a listed product.",
+      "Yes. Matched item pages show the supplied QC-reference images inline, separately from listing photos. The QC workbook maps them to parent product links, not a confirmed style, size or batch, and most have not been independently checked. Source-flagged mismatches or unavailable links are not shown as usable QC. These references never replace checking your own warehouse order.",
   },
   {
     question: "Will removing the shoebox always save money?",

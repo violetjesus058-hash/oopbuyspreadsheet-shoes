@@ -1,10 +1,13 @@
 <script setup>
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useData, useRoute } from "vitepress";
-import { discord, communityRel, productUrl, productRel } from "./site-data.js";
+import { discord, communityRel } from "./site-data.js";
+import GuideRecommendations from './GuideRecommendations.vue';
 
 const { frontmatter, page } = useData();
 const route = useRoute();
+const guidePath = computed(() => route.path.replace(/\.html$/, '').replace(/\/$/, ''));
+const isGuide = computed(() => ['/fit-guide', '/style-guide', '/shipping-guide', '/guide'].includes(guidePath.value));
 const menuOpen = ref(false);
 watch(
   () => route.path,
@@ -14,6 +17,8 @@ watch(
 );
 const nav = [
   ["The handbook", "/"],
+  ["Style index", "/style-preview"],
+  ["New arrivals", "/new-arrivals"],
   ["Size & fit", "/fit-guide"],
   ["Style notes", "/style-guide"],
   ["Shipping", "/shipping-guide"],
@@ -26,7 +31,7 @@ const nav = [
     <div class="notice-bar">
       An independent footwear handbook. Not a shop, not a shopping agent.
     </div>
-    <header class="site-header">
+    <header class="site-header" @keydown.esc="menuOpen = false">
       <a class="wordmark" href="/" aria-label="Oopbuy Spreadsheet Shoes home">
         <img
           src="/logo.svg"
@@ -56,6 +61,7 @@ const nav = [
           v-for="[label, href] in nav"
           :key="href"
           :href="href"
+          @click="menuOpen = false"
           :aria-current="
             route.path === href || route.path === href + '.html'
               ? 'page'
@@ -65,10 +71,9 @@ const nav = [
         >
         <a
           class="nav-community"
-          :href="discord"
-          target="_blank"
-          :rel="communityRel"
-          >Ask the community <span aria-hidden="true">↗</span></a
+          href="/guide"
+          @click="menuOpen = false"
+          >Buying guide <span aria-hidden="true">→</span></a
         >
       </nav>
     </header>
@@ -96,7 +101,7 @@ const nav = [
           ><span>{{ frontmatter.section || "Field notes" }}</span>
         </div>
         <div class="article-layout">
-          <article class="article-content"><Content class="vp-doc" /></article>
+          <article class="article-content"><Content class="vp-doc" /><GuideRecommendations v-if="isGuide" :guide-path="guidePath" /></article>
           <aside class="reading-aside" aria-label="More from the handbook">
             <span class="eyebrow">KEEP READING</span>
             <a href="/fit-guide"
@@ -111,6 +116,8 @@ const nav = [
             <a href="/guide"
               >New to shopping agents? Start here <span>→</span></a
             >
+            <a href="/style-preview">Back to comparing shoes <span>→</span></a>
+            <a href="/new-arrivals">Recently added items <span>→</span></a>
             <div class="aside-note">
               <b>A guide, not a guarantee.</b>
               <p>
@@ -133,15 +140,17 @@ const nav = [
         </div>
         <div class="footer-links">
           <span class="eyebrow">THE HANDBOOK</span
+          ><a href="/style-preview">Style index</a
+          ><a href="/new-arrivals">New arrivals & updates</a
           ><a href="/fit-guide">Size & fit</a
           ><a href="/style-guide">Style notes</a
           ><a href="/shipping-guide">Shipping guide</a
           ><a href="/guide">Your first agent order</a>
         </div>
         <div class="footer-links">
-          <span class="eyebrow">ELSEWHERE</span
-          ><a :href="productUrl({}, 'footer')" target="_blank" :rel="productRel"
-            >Browse the shoe directory ↗</a
+          <span class="eyebrow">MORE TO EXPLORE</span
+          ><a href="/style-preview"
+            >Compare the available shoes →</a
           ><a :href="discord" target="_blank" :rel="communityRel"
             >Discord community ↗</a
           ><a href="/about">About & contact</a

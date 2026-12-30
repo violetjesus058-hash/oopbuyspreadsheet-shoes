@@ -48,6 +48,6 @@ Try dark straight trousers, a plain knit and an overshirt with a low-profile neu
 
 Build two outfits around the same trousers and outer layer. A relaxed sneaker shape might work with both jeans and loose cotton trousers, reducing the need for another style. Test comfort beforehand; appearance alone cannot establish suitability for long walks, wet weather or uneven ground.
 
-To compare silhouettes, <a href="https://productsite-8wf.pages.dev/?view=styles&amp;platform=oopbuy&amp;category=sneakers&amp;use=streetwear&amp;utm_source=oopbuy_shoes&amp;utm_medium=referral&amp;utm_campaign=guide" target="_blank" rel="nofollow sponsored noopener noreferrer">browse streetwear sneaker listings</a>. Treat the results as a starting point, not an endorsement. Before ordering, use the [shipping guide](/shipping-guide) to consider the complete cost.
+To compare silhouettes, [browse the sneaker styles here](/style-preview?category=sneakers) and inspect each pair's photos without leaving this site. Treat the results as a starting point, not an endorsement. Before ordering, use the [shipping guide](/shipping-guide) to consider the complete cost.
 
 Oopbuy Spreadsheet Shoes is an independent navigation site. It does not sell products or handle orders and is not affiliated with Oopbuy.

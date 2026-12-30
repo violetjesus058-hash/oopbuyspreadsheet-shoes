@@ -1,7 +1,7 @@
 <script setup>
+import StyleCatalogPreview from './StyleCatalogPreview.vue';
+import ReleaseUpdates from './ReleaseUpdates.vue';
 import {
-  productUrl,
-  productRel,
   discord,
   communityRel,
   faq,
@@ -14,8 +14,8 @@ const useCases = [
     tag: "THE LOW-PROFILE PAIR",
     text: "A lower sole and a quieter upper work with straight trousers, jeans and a simple tee. Start here if you want one understated pair rather than a statement shoe.",
     detail: "Check: toe room, heel hold and how the collar sits.",
-    options: { category: "sneakers", use: "everyday" },
-    label: "Explore everyday sneakers",
+    href: '/style-preview?category=casual_shoes',
+    label: 'Compare casual-shoe styles',
   },
   {
     number: "02",
@@ -23,8 +23,8 @@ const useCases = [
     tag: "THE RETRO-INSPIRED PAIR",
     text: "A fuller shape can balance relaxed denim or a wider trouser leg. Look at the whole silhouette, not just the side profile in a close-up photo.",
     detail: "Check: width, sole shape and trouser proportions.",
-    options: { category: "sneakers", use: "streetwear" },
-    label: "Explore streetwear sneakers",
+    href: '/style-preview?category=sneakers',
+    label: 'Compare sneaker silhouettes',
   },
   {
     number: "03",
@@ -32,8 +32,8 @@ const useCases = [
     tag: "THE CONSIDERED FIRST ORDER",
     text: "Set aside money for shipping before you set an item-price limit. A lower sticker price is only useful if the size, materials and delivery costs make sense too.",
     detail: "Check: the item price is not the landed cost.",
-    options: { category: "shoe", price: "under-30" },
-    label: "Explore shoes under $30",
+    href: '/style-preview',
+    label: 'Compare item-price references',
   },
 ];
 const steps = [
@@ -67,21 +67,21 @@ const steps = [
         <h1 id="home-title">
           Oopbuy<br />Spreadsheet<br /><span>Shoes.</span>
         </h1>
-        <p class="hero-strap">Less guesswork.<br />Better-informed pairs.</p>
+        <p class="hero-strap">Find the shoe.<br />Look a little closer.</p>
         <p class="hero-intro">
-          Find a shape you like. Know what fits. Understand what it costs to get
-          it to your door. A practical starting point, before you follow a
-          product link.
+          Find a style, inspect the supplied QC reference photos and compare the size
+          notes—all on this site. QC references belong to the parent item, not a
+          confirmed style or your own warehouse order.
         </p>
         <div class="hero-actions">
-          <a class="button" href="/fit-guide"
-            >Start with the fit <span aria-hidden="true">→</span></a
-          ><a class="text-link" href="#choose"
-            >Find your starting point <span aria-hidden="true">↓</span></a
+          <a class="button" href="/style-preview"
+            >Browse shoes & QC references <span aria-hidden="true">→</span></a
+          ><a class="text-link" href="/guide"
+            >How to check your order QC <span aria-hidden="true">→</span></a
           >
         </div>
         <div class="hero-footnote">
-          <span>01 / FIT</span><span>02 / STYLE</span><span>03 / SHIPPING</span>
+          <span>01 / PHOTOS</span><span>02 / SIZE</span><span>03 / SHIPPING</span>
         </div>
       </div>
       <figure class="hero-visual">
@@ -94,7 +94,7 @@ const steps = [
           fetchpriority="high"
         />
         <div class="photo-sticker" aria-hidden="true">
-          FIT FIRST.<br />HYPE LATER.
+          LOOK CLOSER.<br />ORDER SMARTER.
         </div>
         <figcaption>
           <span>FIELD NOTE / 001</span
@@ -109,12 +109,15 @@ const steps = [
           >A handbook helps you choose.</b
         >
       </p>
-      <a :href="productUrl({}, 'hero')" target="_blank" :rel="productRel"
+      <a href="/new-arrivals"
         >Already know what you want?<br /><span
-          >Open the shoe directory ↗</span
+          >See the latest items here →</span
         ></a
       >
     </div>
+
+    <StyleCatalogPreview compact />
+    <ReleaseUpdates compact />
 
     <section
       id="choose"
@@ -140,17 +143,15 @@ const steps = [
           <p class="case-check">{{ item.detail }}</p>
           <a
             class="inline-link"
-            :href="productUrl(item.options, 'scenario')"
-            target="_blank"
-            :rel="productRel"
-            >{{ item.label }} <span aria-hidden="true">↗</span></a
+            :href="item.href"
+            >{{ item.label }} <span aria-hidden="true">→</span></a
           >
         </article>
       </div>
       <p class="section-note">
-        These links open filtered views on a third-party directory. They are not
-        tested product recommendations. Use-case tags may be inferred, and
-        availability, prices and details can change.
+        Keep comparing on this site. These are source-data browsing directions,
+        not tested product recommendations or promises of fit. Reference prices
+        exclude shipping, and current availability must be checked before ordering.
       </p>
     </section>
 
@@ -310,9 +311,9 @@ const steps = [
           through an after-sales question? Bring the question to our Discord
           community.
         </p>
-        <a class="button" :href="discord" target="_blank" :rel="communityRel"
-          >Join the Discord community <span aria-hidden="true">↗</span></a
-        >
+        <a class="button" href="/guide"
+          >Read the first-order guide <span aria-hidden="true">→</span></a>
+        <p><a class="inline-link" :href="discord" target="_blank" :rel="communityRel">Still need a hand? Ask on Discord ↗</a></p>
         <p class="community-note">
           Community advice is not official agent support. Orders, returns and
           refunds must be handled with the platform or seller. Never post

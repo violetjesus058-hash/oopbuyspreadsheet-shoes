@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "fileName": "pasted_file_20wQe2_qc_products.xlsx",
+    "sha256": "1d2d4fe23152f8112e9891171dffc2ff7847e912ba26404e23331f9f02e0a75c",
+    "sheet": "QC Products"
+  },
+  "records": [
+    {
+      "productId": "wd_7874051689",
+      "weidianId": "7874051689",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874051689",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874051689?inviteCode=Y5DH4UF2W",
+      "sourceRow": 28,
+      "legacyProductId": "P0033",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_856889145516_n0Zq7J.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7400682153_nExZmI.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7400682153_V2KBrt.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874035997",
+      "weidianId": "7874035997",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874035997",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874035997?inviteCode=Y5DH4UF2W",
+      "sourceRow": 29,
+      "legacyProductId": "P0034",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7388251982_Lvl62C.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7388251982_lcqUya.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7388251982_Unerc6.webp"
+      ],
+      "sourceAudit": "DEAD"
+    },
+    {
+      "productId": "wd_7874063629",
+      "weidianId": "7874063629",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874063629",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874063629?inviteCode=Y5DH4UF2W",
+      "sourceRow": 30,
+      "legacyProductId": "P0035",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7240382392_fzCtHN.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7240382392_bSKlWc.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7240382392_oXIG1H.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7876977404",
+      "weidianId": "7876977404",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7876977404",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7876977404?inviteCode=Y5DH4UF2W",
+      "sourceRow": 31,
+      "legacyProductId": "P0036",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7285373177_9uAVyS.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7285373177_M0QcgD.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7285373177_Uh6LUF.jpg"
+      ],
+      "sourceAudit": "MATCH"
+    },
+    {
+      "productId": "wd_7873931555",
+      "weidianId": "7873931555",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873931555",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873931555?inviteCode=Y5DH4UF2W",
+      "sourceRow": 32,
+      "legacyProductId": "P0037",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7270694329_tU13YX.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7270694329_PsO3Gg.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7270694329_DpOBZ9.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7876977410",
+      "weidianId": "7876977410",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7876977410",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7876977410?inviteCode=Y5DH4UF2W",
+      "sourceRow": 33,
+      "legacyProductId": "P0038",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6491626201_mOFN9Q.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6491626201_bmJaJD.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6491626201_yE6yJ4.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877121770",
+      "weidianId": "7877121770",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877121770",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877121770?inviteCode=Y5DH4UF2W",
+      "sourceRow": 157,
+      "legacyProductId": "P0170",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7257629942_66DrYh.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7257629942_SXMl6i.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7257629942_7IMCZt.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877052626",
+      "weidianId": "7877052626",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877052626",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877052626?inviteCode=Y5DH4UF2W",
+      "sourceRow": 158,
+      "legacyProductId": "P0171",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/taobao_798353126628_9jxBMq.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/taobao_798353126628_mfSvDx.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/taobao_798353126628_etFawX.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874030471",
+      "weidianId": "7874030471",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874030471",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874030471?inviteCode=Y5DH4UF2W",
+      "sourceRow": 159,
+      "legacyProductId": "P0172",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7290594306_rXjP9K.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7290594306_wC9dh8.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7290594306_oJYs9j.jpg"
+      ],
+      "sourceAudit": "MATCH"
+    },
+    {
+      "productId": "wd_7873953451",
+      "weidianId": "7873953451",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873953451",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873953451?inviteCode=Y5DH4UF2W",
+      "sourceRow": 160,
+      "legacyProductId": "P0173",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7274723785_u9cAYC.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7274723785_c5sTnP.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7274723785_HCscqo.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873989325",
+      "weidianId": "7873989325",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873989325",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873989325?inviteCode=Y5DH4UF2W",
+      "sourceRow": 161,
+      "legacyProductId": "P0174",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7248924547_5rUQqg.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7248924547_yFkZs2.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7248924547_u6ee1J.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874054151",
+      "weidianId": "7874054151",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874054151",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874054151?inviteCode=Y5DH4UF2W",
+      "sourceRow": 162,
+      "legacyProductId": "P0175",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7266321003_6e1eCt.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7266321003_01sbUF.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7266321003_0mzYMW.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7876995342",
+      "weidianId": "7876995342",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7876995342",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7876995342?inviteCode=Y5DH4UF2W",
+      "sourceRow": 163,
+      "legacyProductId": "P0176",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7244691599_cingvQ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7244691599_mmKRzk.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7244691599_tnHTJv.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874010081",
+      "weidianId": "7874010081",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874010081",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874010081?inviteCode=Y5DH4UF2W",
+      "sourceRow": 164,
+      "legacyProductId": "P0177",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6527120191_4I5FPC.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6527120191_MO1dwA.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6527120191_pxlzyw.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877054676",
+      "weidianId": "7877054676",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877054676",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877054676?inviteCode=Y5DH4UF2W",
+      "sourceRow": 165,
+      "legacyProductId": "P0178",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_834024588770_FKQqRT.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_834024588770_LE2D4W.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_834024588770_KJuqsI.webp"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877030942",
+      "weidianId": "7877030942",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877030942",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877030942?inviteCode=Y5DH4UF2W",
+      "sourceRow": 166,
+      "legacyProductId": "P0179",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7300436733_MYcci5.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_824468310858_ERf90x.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7300436733_7FkW4E.webp"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874034545",
+      "weidianId": "7874034545",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874034545",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874034545?inviteCode=Y5DH4UF2W",
+      "sourceRow": 167,
+      "legacyProductId": "P0180",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7265066936_Ybda1y.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6249681526_jbyxpL.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6249681526_HWE6FQ.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877017340",
+      "weidianId": "7877017340",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877017340",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877017340?inviteCode=Y5DH4UF2W",
+      "sourceRow": 168,
+      "legacyProductId": "P0181",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7238022329_6VbpVX.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7238022329_TFB982.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7238022329_FsHBQI.jpg"
+      ],
+      "sourceAudit": "MISMATCH"
+    },
+    {
+      "productId": "wd_7877080210",
+      "weidianId": "7877080210",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877080210",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877080210?inviteCode=Y5DH4UF2W",
+      "sourceRow": 169,
+      "legacyProductId": "P0182",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7252157262_TqSfW9.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7252157262_Sri5KJ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7252157262_lrFoSk.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877094088",
+      "weidianId": "7877094088",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877094088",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877094088?inviteCode=Y5DH4UF2W",
+      "sourceRow": 170,
+      "legacyProductId": "P0183",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_4367689623_0CXKv1.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_4367689623_RsGEzL.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_4367689623_9IFDT0.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873989345",
+      "weidianId": "7873989345",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873989345",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873989345?inviteCode=Y5DH4UF2W",
+      "sourceRow": 171,
+      "legacyProductId": "P0184",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7263614273_iM8DdH.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7263614273_pDSPjI.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7263614273_7YXrGt.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7876922630",
+      "weidianId": "7876922630",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7876922630",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7876922630?inviteCode=Y5DH4UF2W",
+      "sourceRow": 172,
+      "legacyProductId": "P0185",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7321191813_8b2vhf.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7321191813_Sh2Myb.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7321191813_Ft0Dhe.webp"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874080037",
+      "weidianId": "7874080037",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874080037",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874080037?inviteCode=Y5DH4UF2W",
+      "sourceRow": 173,
+      "legacyProductId": "P0186",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7435933546_jzUKsr.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7435933546_gEsYfY.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7435933546_WjlMyM.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877064496",
+      "weidianId": "7877064496",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877064496",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877064496?inviteCode=Y5DH4UF2W",
+      "sourceRow": 174,
+      "legacyProductId": "P0187",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6718572203_Rn5RYb.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6718572203_5qeQjw.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_6718572203_lgsexa.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874099663",
+      "weidianId": "7874099663",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874099663",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874099663?inviteCode=Y5DH4UF2W",
+      "sourceRow": 175,
+      "legacyProductId": "P0188",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7310880613_RhdqCc.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7310880613_xWVlhZ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7310880613_DiPSUC.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874042391",
+      "weidianId": "7874042391",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874042391",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874042391?inviteCode=Y5DH4UF2W",
+      "sourceRow": 176,
+      "legacyProductId": "P0189",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7428846839_bMGEHU.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7428846839_iXdGft.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7428846839_h7ZCaA.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873894635",
+      "weidianId": "7873894635",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873894635",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873894635?inviteCode=Y5DH4UF2W",
+      "sourceRow": 177,
+      "legacyProductId": "P0190",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7428846839_bMGEHU.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7428846839_iXdGft.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7428846839_h7ZCaA.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874068129",
+      "weidianId": "7874068129",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874068129",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874068129?inviteCode=Y5DH4UF2W",
+      "sourceRow": 178,
+      "legacyProductId": "P0191",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_858760878894_LOJB9Z.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_858760878894_317dhU.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_858760878894_xXxROa.jpg"
+      ],
+      "sourceAudit": "MATCH"
+    },
+    {
+      "productId": "wd_7874058189",
+      "weidianId": "7874058189",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874058189",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874058189?inviteCode=Y5DH4UF2W",
+      "sourceRow": 179,
+      "legacyProductId": "P0192",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7437498364_nBcC0u.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_864582635104_LTmPGf.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_864582635104_1Rqz6j.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874028617",
+      "weidianId": "7874028617",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874028617",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874028617?inviteCode=Y5DH4UF2W",
+      "sourceRow": 180,
+      "legacyProductId": "P0193",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7329048555_ZEesMC.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7329048555_ESmaQu.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7329048555_d4PqDC.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873973383",
+      "weidianId": "7873973383",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873973383",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873973383?inviteCode=Y5DH4UF2W",
+      "sourceRow": 181,
+      "legacyProductId": "P0194",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7321829290_UZMrdZ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7321829290_yvqtkp.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7321829290_ZDYKum.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877065934",
+      "weidianId": "7877065934",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877065934",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877065934?inviteCode=Y5DH4UF2W",
+      "sourceRow": 182,
+      "legacyProductId": "P0195",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7338539252_HWMetm.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7338539252_YxGd2f.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7338539252_WEWr8e.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877068412",
+      "weidianId": "7877068412",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877068412",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877068412?inviteCode=Y5DH4UF2W",
+      "sourceRow": 183,
+      "legacyProductId": "P0196",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7411156805_YuKr0J.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7411156805_YmJ4Fi.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7411156805_yli6La.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874085947",
+      "weidianId": "7874085947",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874085947",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874085947?inviteCode=Y5DH4UF2W",
+      "sourceRow": 184,
+      "legacyProductId": "P0197",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7274444071_iEEzvt.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7274444071_vTrEKQ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7274444071_ne42fM.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873996219",
+      "weidianId": "7873996219",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873996219",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873996219?inviteCode=Y5DH4UF2W",
+      "sourceRow": 185,
+      "legacyProductId": "P0198",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7259339302_lpCPSJ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7259339302_NEfwEV.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7259339302_KwPEgz.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7877082200",
+      "weidianId": "7877082200",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7877082200",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7877082200?inviteCode=Y5DH4UF2W",
+      "sourceRow": 186,
+      "legacyProductId": "P0199",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_5180740536_Qhfnn1.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_5180740536_s6yPm2.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7252528552_4Ckxek.webp"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873953503",
+      "weidianId": "7873953503",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873953503",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873953503?inviteCode=Y5DH4UF2W",
+      "sourceRow": 187,
+      "legacyProductId": "P0200",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7392245370_Lg1a5q.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7392245370_kmGjuM.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7392245370_TjgYCl.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7874050353",
+      "weidianId": "7874050353",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7874050353",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7874050353?inviteCode=Y5DH4UF2W",
+      "sourceRow": 188,
+      "legacyProductId": "P0201",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_729184689324_0oSgU1.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_729184689324_nSVhTQ.webp",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_729184689324_F2DdnU.webp"
+      ],
+      "sourceAudit": "not-checked"
+    },
+    {
+      "productId": "wd_7873985519",
+      "weidianId": "7873985519",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7873985519",
+      "primaryUrl": "https://oopbuy.com/product/weidian/7873985519?inviteCode=Y5DH4UF2W",
+      "sourceRow": 189,
+      "legacyProductId": "P0202",
+      "images": [
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/weidian_7403997469_uTMMkN.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_795222206916_n8BeeJ.jpg",
+        "https://pub-6f79687d857b4bdabb0365db0b4dcddf.r2.dev/qc_image/20250418/01_01/ali_1688_795222206916_w3uWz7.jpg"
+      ],
+      "sourceAudit": "not-checked"
+    }
+  ]
+}

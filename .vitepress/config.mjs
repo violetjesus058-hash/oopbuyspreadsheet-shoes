@@ -1,9 +1,18 @@
 import { defineConfig } from "vitepress";
+import { readFileSync } from "node:fs";
 import { siteName, domain, faq } from "./theme/site-data.js";
 
 const siteTitle = "Oopbuy Spreadsheet Shoes 2027: Fit, Style & Shipping";
 const siteDescription =
   "An independent Oopbuy shoe handbook: compare shapes, measure your feet, build everyday outfits and understand shoebox shipping before you browse.";
+const releaseData = JSON.parse(readFileSync(new URL('./theme/data/shoes-release-snapshot.json', import.meta.url), 'utf8'));
+const isPreview = releaseData.release.mode !== 'active';
+const footwearIds = new Set(releaseData.products.map(product => product.weidianId));
+const releaseProducts = new Map(releaseData.products.map(product => [`/shoes/${product.weidianId}`, product]));
+const latestCatalogueChange = [...releaseData.products.map(product => product.updatedAt), releaseData.release.latestPublishedAt]
+  .filter(value => typeof value === 'string' && Number.isFinite(Date.parse(value)))
+  .sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1) || null;
+const isCataloguePath = path => path === '/style-preview' || path === '/new-arrivals' || path.startsWith('/shoes/');
 
 function pagePath(relativePath) {
   if (relativePath === "index.md") return "/";
@@ -17,7 +26,7 @@ export default defineConfig({
   lang: "en-US",
   cleanUrls: true,
   lastUpdated: false,
-  srcExclude: ["README.md", "TODO.md"],
+  srcExclude: ["README.md", "TODO.md", "requirements.md", "architecture.md", "sites/**"],
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
     ["link", { rel: "icon", type: "image/png", href: "/favicon.png" }],
@@ -65,6 +74,7 @@ export default defineConfig({
       ["meta", { name: "twitter:title", content: title }],
       ["meta", { name: "twitter:description", content: desc }],
     ];
+    if (isPreview && isCataloguePath(path)) head.push(['meta', { name: 'robots', content: 'noindex, nofollow' }]);
     const ld =
       path === "/"
         ? {
@@ -101,8 +111,28 @@ export default defineConfig({
     ]);
     return head;
   },
-  sitemap: { hostname: domain },
+  sitemap: {
+    hostname: domain,
+    transformItems: (items) => items.flatMap(item => {
+      const path = '/' + item.url.replace(/^\//, '').replace(/\.html$/, '').replace(/\/$/, '');
+      if (isPreview && isCataloguePath(path)) return [];
+      const product = releaseProducts.get(path);
+      const lastmod = product?.updatedAt || (['/', '/style-preview', '/new-arrivals'].includes(path) ? latestCatalogueChange : null);
+      return [{ ...item, ...(lastmod ? { lastmod } : {}) }];
+    }),
+  },
   vite: {
+    plugins: [{
+      name: 'footwear-preview-missing-item',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const match = (req.url || '').split(/[?#]/)[0].match(/^\/shoes\/([^/.]+)(?:\.html)?\/?$/);
+          if (!match || footwearIds.has(match[1])) return next();
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' });
+          res.end('<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><title>Item not found | Oopbuy Shoes</title></head><body><main><h1>This item is not in the available shoe index.</h1><p>The item is unknown or has not been released.</p><a href="/style-preview">Back to the style index</a></main></body></html>');
+        });
+      },
+    }],
     server: {
       host: "0.0.0.0",
       port: 3000,

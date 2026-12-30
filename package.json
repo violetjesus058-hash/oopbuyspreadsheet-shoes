@@ -4,9 +4,11 @@
   "description": "An independent English footwear handbook covering shoe fit, styling, shopping agents and international shipping.",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview"
+    "dev": "node scripts/render-shoe-release.mjs && vitepress dev",
+    "build": "node scripts/render-shoe-release.mjs && vitepress build",
+    "preview": "vitepress preview",
+    "test": "node --test scripts/test_style_preview.mjs scripts/test_shoe_detail.mjs scripts/test_shoe_release.mjs scripts/test_internal_navigation.mjs scripts/test_qc_references.mjs",
+    "release:status": "node scripts/shoe-release.mjs status"
   },
   "devDependencies": {
     "sharp": "^0.35.3",
