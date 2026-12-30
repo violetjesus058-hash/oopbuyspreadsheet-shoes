@@ -118,21 +118,25 @@ with sync_playwright() as p:
         check(True, guide + ': actual product-guide-product-list roundtrip passes')
 
     page.goto(BASE + DETAIL, wait_until='domcontentloaded')
-    expect(page.locator('.detail-mobile-action a')).to_have_attribute('href', '#item-qc')
+    expect(page.locator('.detail-mobile-action a.detail-mobile-qc')).to_have_attribute('href', '#item-qc')
     expect(page.locator('.detail-primary')).to_have_attribute('href', '#item-qc')
-    check(page.locator('a[href*="oopbuy.com/product/"]').count() == 1,
-          'Exactly one external item link exists on detail')
+    check(page.locator('a[href*="oopbuy.com/product/"]').count() == 3,
+          'Detail carries hero/mobile Buy Now buttons and the final agent link only')
     check(page.locator('#item-destination a[data-final-agent-link="true"]').count() == 1,
-          'External item link is only in the labelled final section')
+          'Final agent link stays in the labelled final section')
     external = page.locator('#item-destination a[data-final-agent-link="true"]')
     expect(external).to_have_attribute('href', AF1['primaryUrl'])
     expect(external).to_have_attribute('target', '_blank')
     check(set((external.get_attribute('rel') or '').split()) >= {'nofollow', 'sponsored', 'noopener', 'noreferrer'},
           'Final destination retains original parent link and outbound safeguards')
-    page.locator('.detail-mobile-action a').click()
+    page.locator('.detail-mobile-action a.detail-mobile-qc').click()
     check(urlsplit(page.url).fragment == 'item-qc', 'Mobile sticky action stays on the supplied QC gallery')
-    page.locator('.detail-agent-shortcut').click()
-    check(urlsplit(page.url).fragment == 'item-destination', 'Ready visitors can jump straight to the clear final exit')
+    hero_buy = page.locator('.detail-buy-now[data-buy-now="true"]')
+    expect(hero_buy).to_have_attribute('href', AF1['primaryUrl'])
+    expect(hero_buy).to_have_attribute('target', '_blank')
+    check(set((hero_buy.get_attribute('rel') or '').split()) >= {'nofollow', 'sponsored', 'noopener', 'noreferrer'},
+          'Hero Buy Now keeps the same parent link and outbound safeguards')
+    expect(page.locator('.detail-mobile-action .detail-buy-now-mobile')).to_have_attribute('href', AF1['primaryUrl'])
     expect(external).to_be_visible()
     for width in [320, 360, 390, 430, 768, 1024, 1440]:
         page.set_viewport_size({'width': width, 'height': 900})
@@ -152,7 +156,9 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / 'desktop-guide-continuation.png'), full_page=True)
     results['screenshots'].append(str(OUT / 'desktop-guide-continuation.png'))
 
-    fallback_page = context.new_page()
+    fallback_context = browser.new_context(viewport={'width': 390, 'height': 844},
+                                           ignore_https_errors=True, reduced_motion='reduce')
+    fallback_page = fallback_context.new_page()
     fallback_page.route('https://si.geilicdn.com/**', lambda route: route.abort())
     fallback_page.goto(BASE + '/fit-guide', wait_until='domcontentloaded')
     fallback_page.locator('.guide-loop').scroll_into_view_if_needed()
@@ -162,6 +168,7 @@ with sync_playwright() as p:
     expect(fallback_page.locator('.detail-back')).to_have_attribute('href', '/fit-guide')
     check(True, 'Guide image failures show an honest fallback without breaking item links')
     fallback_page.close()
+    fallback_context.close()
 
     source = json.loads((ROOT / '.vitepress/theme/data/shoes-style-preview.json').read_text())
     withheld = next(p for p in source['products'] if p['productId'] not in PRODUCTS)

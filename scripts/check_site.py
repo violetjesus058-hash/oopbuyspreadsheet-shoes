@@ -107,7 +107,10 @@ for route, page in pages.items():
             assert keys == sorted(keys, key=ORDER.index), (route, 'param order')
         elif u.netloc == 'oopbuy.com':
             assert route in DETAIL_ROUTES, (route, 'premature external item navigation')
-            assert a.get('data-final-agent-link') == 'true' and a['_in_final_region'] == 'true', (route, 'agent link outside final section')
+            if a.get('data-buy-now') == 'true':
+                assert a['_in_final_region'] == 'false', (route, 'buy-now duplicates final agent link')
+            else:
+                assert a.get('data-final-agent-link') == 'true' and a['_in_final_region'] == 'true', (route, 'agent link outside final section')
             assert u.scheme == 'https' and re.fullmatch(r'/product/weidian/\d+', u.path), (route, href)
             assert parse_qs(u.query).get('inviteCode') == ['Y5DH4UF2W'], (route, 'changed affiliate')
             assert a.get('target') == '_blank', (route, 'item target')
@@ -149,7 +152,11 @@ for route, product in DETAIL_ROUTES.items():
     assert 'item-sizing' in pages[route].ids and 'related-shoes' in pages[route].ids, (route, 'incomplete details')
     assert 'item-destination' in pages[route].ids, (route, 'missing labelled final agent section')
     agent_links = [a for a in pages[route].links if urlsplit(a.get('href', '')).netloc == 'oopbuy.com']
-    assert len(agent_links) == 1, (route, 'expected one final outbound, not hero/mobile exits')
+    hero_buy = [a for a in agent_links if a.get('data-buy-now') == 'true' and a['_in_final_region'] == 'false']
+    final_links = [a for a in agent_links if a.get('data-final-agent-link') == 'true' and a['_in_final_region'] == 'true']
+    assert len(agent_links) == len(hero_buy) + len(final_links), (route, 'unmarked agent outbound')
+    assert len(final_links) == 1, (route, 'expected one final outbound')
+    assert 1 <= len(hero_buy) <= 2, (route, 'expected hero buy-now button(s)')
     assert product['name'] in pages[route].h1[0], (route, 'wrong product name')
     for link in pages[route].links:
         if urlsplit(link.get('href', '')).netloc == 'oopbuy.com':
