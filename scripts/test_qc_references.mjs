@@ -19,7 +19,9 @@ const originals = new Map(await Promise.all([sourcePath, statePath, snapshotPath
 try {
   originals.set(workbookPath, await readFile(workbookPath));
 } catch (error) {
-  if (error.code !== 'ENOENT') throw error;
+  // Clean runners lack the sandbox-only attachment path entirely (ENOENT), or
+  // cannot traverse the owning home directory (EACCES/ENOTDIR).
+  if (!['ENOENT', 'EACCES', 'ENOTDIR'].includes(error.code)) throw error;
 }
 const dataset = freeze(JSON.parse(originals.get(sourcePath).toString()));
 const state = freeze(createInitialState(dataset));
