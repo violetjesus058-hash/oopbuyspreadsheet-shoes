@@ -1,0 +1,79 @@
+name: Cloudflare upload test (preview only)
+
+# One-off acceptance test for the saved Cloudflare Secrets. It builds this
+# branch and uploads it as a Pages PREVIEW deployment on a throwaway branch
+# name, so neither main nor the production deployment is touched.
+
+on:
+  push:
+    branches:
+      - manus/cf-deploy-test-20261230
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shoes-cf-deploy-upload-test
+  cancel-in-progress: false
+
+env:
+  PAGES_PROJECT: ${{ vars.SHOES_CF_PAGES_PROJECT || 'oopbuyspreadsheet-shoes' }}
+  TEST_BRANCH: manus-deploy-test-20261230
+
+jobs:
+  upload-test:
+    if: github.repository == 'violetjesus058-hash/oopbuyspreadsheet-shoes' && github.ref == 'refs/heads/manus/cf-deploy-test-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Preflight credentials, project link and daily-release readiness
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          STATE_PATH: ${{ runner.temp }}/shoes-deploy-test-state.json
+          DAILY_ENABLED_SET: ${{ vars.SHOES_DAILY_RELEASE_ENABLED != '' }}
+          DAILY_ENABLED_TRUE: ${{ vars.SHOES_DAILY_RELEASE_ENABLED == 'true' }}
+          PAGES_PROJECT_VAR_SET: ${{ vars.SHOES_CF_PAGES_PROJECT != '' }}
+        run: python3 .github/deploy-test/cf_preflight.py
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        run: pnpm run build
+
+      - name: Check routes, metadata and product links
+        run: python3 scripts/check_site.py
+
+      - name: Upload as preview deployment
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages deploy .vitepress/dist --project-name=${{ env.PAGES_PROJECT }} --branch=${{ env.TEST_BRANCH }}
+
+      - name: Verify the preview deployment and that production is untouched
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          STATE_PATH: ${{ runner.temp }}/shoes-deploy-test-state.json
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 .github/deploy-test/cf_verify.py
