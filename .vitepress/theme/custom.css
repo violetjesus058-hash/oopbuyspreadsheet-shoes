@@ -1026,6 +1026,7 @@ p {
   .menu-toggle {
     display: flex;
     align-items: center;
+    min-height: 44px;
     gap: 14px;
     font-size: 12px;
     background: transparent;

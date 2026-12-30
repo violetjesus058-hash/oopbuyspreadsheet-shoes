@@ -46,7 +46,7 @@ Check both carrier restrictions and import rules before ordering. Shoe-care liqu
 
 Returns and exchanges are governed by the seller's and platform's applicable policies, alongside any applicable consumer rights. Confirm eligibility, deadlines and costs before international dispatch. For the earlier ordering stages, see the [beginner guide](/guide).
 
-When browsing <a href="https://productsite-8wf.pages.dev/?view=styles&amp;platform=oopbuy&amp;category=shoe&amp;utm_source=oopbuy_shoes&amp;utm_medium=referral&amp;utm_campaign=guide" target="_blank" rel="nofollow sponsored noopener noreferrer">shoe listings</a>, leave room in your budget for the packed shipment—not just the listed item price.
+When [comparing shoe styles in our index](/style-preview), leave room in your budget for the packed shipment—not just the listed item price. Read a pair's detail page, check the source conditions and continue to another style before deciding whether to open the agent.
 
 ## Further reading
 

@@ -1,0 +1,97 @@
+name: Footwear staged release (disabled until configured)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:17 Asia/Shanghai. GitHub may delay scheduled jobs.
+    - cron: '17 0 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: footwear-production-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.repository.name == 'oopbuyspreadsheet-shoes' && github.ref == 'refs/heads/main' && vars.SHOES_DAILY_RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SHOES_RELEASE_CANDIDATE: ${{ runner.temp }}/shoes-release-candidate.json
+      SHOES_CF_PAGES_PROJECT: ${{ vars.SHOES_CF_PAGES_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify exact site and deliberate activation
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SHOES_CF_PAGES_PROJECT" =~ ^[a-z0-9][a-z0-9-]*$ ]]
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          const state = JSON.parse(readFileSync('.vitepress/theme/data/shoes-release-state.json', 'utf8'));
+          if (pkg.name !== 'oopbuyspreadsheet-shoes') throw new Error('Wrong repository root. Never deploy another site.');
+          if (state.mode !== 'active' || state.approvals.publication !== true || state.approvals.imageRights !== true) {
+            throw new Error('Release ledger is still a preview or lacks explicit publication/image approval.');
+          }
+          NODE
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare a candidate without advancing the ledger
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/shoe-release.mjs prepare --output "$SHOES_RELEASE_CANDIDATE"
+          changed=$(node --input-type=module -e "import fs from 'node:fs'; console.log(JSON.parse(fs.readFileSync(process.env.SHOES_RELEASE_CANDIDATE,'utf8')).changed)")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - name: Test, build and audit only the footwear site
+        if: steps.prepare.outputs.changed == 'true'
+        run: |
+          pnpm test
+          pnpm run build
+          python3 scripts/check_site.py
+      - name: Save the exact prepared transaction for recovery
+        if: steps.prepare.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: footwear-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shoes-release-candidate.json
+          retention-days: 30
+      - name: Deploy the tested footwear output
+        if: steps.prepare.outputs.changed == 'true'
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          command: pages deploy .vitepress/dist --project-name=${{ vars.SHOES_CF_PAGES_PROJECT }} --branch=main
+      - name: Finalize only after the Cloudflare deployment succeeds
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/shoe-release.mjs finalize --candidate "$SHOES_RELEASE_CANDIDATE" --deployment-url "$DEPLOYMENT_URL"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- .vitepress/theme/data/shoes-release-state.json .vitepress/theme/data/shoes-release-snapshot.json public/manus-routes.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore(shoes): record deployed catalogue release'
+            git push origin HEAD:main
+          fi
+          printf 'Deployed footwear release: %s\n' "$DEPLOYMENT_URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Flag a deployment/ledger partial failure for recovery
+        if: failure() && steps.deploy.outcome == 'success'
+        run: |
+          echo '::error::Cloudflare deployed, but ledger persistence failed. Recover the exact candidate artifact and deployment URL from this run; do not prepare a new dated batch or force-push.'

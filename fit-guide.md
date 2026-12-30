@@ -42,7 +42,7 @@ Treat reviews as supporting evidence. A reviewer who gives foot length, width an
 
 Once delivered, try both shoes indoors on a clean surface, following the seller's return conditions. Lace them normally and walk a few steps. Check for toe pressure, pinching across the forefoot and excessive heel movement. Photographs cannot establish how a shoe will feel on your feet.
 
-For styling after fit is settled, read the [style guide](/style-guide). To start comparing shapes, <a href="https://productsite-8wf.pages.dev/?view=styles&amp;platform=oopbuy&amp;category=shoe&amp;use=everyday&amp;utm_source=oopbuy_shoes&amp;utm_medium=referral&amp;utm_campaign=guide" target="_blank" rel="nofollow sponsored noopener noreferrer">browse everyday shoe listings</a>, then inspect each listing's own measurements. The [beginner guide](/guide) explains the ordering stages.
+For styling after fit is settled, read the [style guide](/style-guide). To put these checks into practice, [compare casual-shoe styles on this site](/style-preview?category=casual_shoes), then open a detail page to read its supplied size notes. The [beginner guide](/guide) explains the ordering stages.
 
 ## Further reading
 

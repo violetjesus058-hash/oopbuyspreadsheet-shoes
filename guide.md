@@ -14,7 +14,7 @@ The four stages below describe a common shopping-agent workflow. Confirm Oopbuy'
 
 Begin with a shape that fits your wardrobe, then inspect the seller's description, selected colour and exact size chart. Use the [fit guide](/fit-guide) to measure both feet. Do not copy a size from an unrelated listing or rely on a product photograph to establish width.
 
-You can <a href="https://productsite-8wf.pages.dev/?view=styles&amp;platform=oopbuy&amp;category=sneakers&amp;use=everyday&amp;utm_source=oopbuy_shoes&amp;utm_medium=referral&amp;utm_campaign=guide" target="_blank" rel="nofollow sponsored noopener noreferrer">browse everyday sneaker listings</a> for a starting point. A directory result is not a guarantee of stock, fit, authenticity or seller reliability. Read the live listing and save the details you intend to order.
+You can [compare sneaker photos and styles here](/style-preview?category=sneakers) for a starting point. Open an item detail, read its size notes and return to this guide when a question comes up. A listing is not a guarantee of stock, fit, authenticity or seller reliability. If you decide to order, use the clearly labelled agent link at the end of the detail page and confirm the live listing there.
 
 Before submitting the product link to the agent, check whether the seller accepts returns and how the platform handles them. Resolve unclear measurements while you still have the choice not to buy.
 
