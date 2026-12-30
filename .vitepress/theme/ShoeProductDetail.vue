@@ -56,8 +56,12 @@ function loadQuery() {
   const query = new URLSearchParams(window.location.search);
   selectedId.value = resolveStyle(dataset.cards, product.value?.productId, query.get('style'))?.cardId || '';
   returnPath.value = safeReturnPath(query.get('from'));
-  cleanAddress();
+  // Route changes call loadQuery more than once (route event + itemId watcher);
+  // clean only in a later macrotask, after every reader has seen the query.
+  clearTimeout(cleanTimer);
+  cleanTimer = setTimeout(cleanAddress, 0);
 }
+let cleanTimer;
 function selectStyle(card) {
   selectedId.value = card.cardId;
   cleanAddress();
@@ -69,6 +73,16 @@ function retryImage(url) {
   const next = new Set(failedImages.value);
   next.delete(url);
   failedImages.value = next;
+}
+// Image errors fired before hydration never reach @error; scan once after mount settles.
+function markBrokenImages() {
+  document.querySelectorAll('.shoe-detail img').forEach(img => {
+    const url = img.currentSrc || img.src;
+    if (url && img.complete && img.naturalWidth === 0 && !failedImages.value.has(url)) imageFailed(url);
+  });
+}
+function scheduleBrokenScan() {
+  nextTick(() => { markBrokenImages(); setTimeout(markBrokenImages, 1500); });
 }
 function selectListingImage(index) {
   gallerySource.value = 'listing';
@@ -87,7 +101,7 @@ let cancelDeepLink = () => {};
 async function settleQcDeepLink() {
   cancelDeepLink();
   if (window.location.hash !== '#item-qc') return;
-  const route = window.location.pathname + window.location.search;
+  const route = window.location.pathname + window.location.hash;
   let cancelled = false;
   const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
   const cancel = () => { cancelled = true; };
@@ -105,7 +119,7 @@ async function settleQcDeepLink() {
   clearTimeout(timer);
   await nextTick();
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  if (!cancelled && window.location.hash === '#item-qc' && route === window.location.pathname + window.location.search) {
+  if (!cancelled && window.location.hash === '#item-qc' && route === window.location.pathname + window.location.hash) {
     document.getElementById('item-qc')?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   cleanup();
@@ -113,6 +127,7 @@ async function settleQcDeepLink() {
 watch(() => current.value?.cardId, () => {
   imageIndex.value = 0;
   dialog.value?.close();
+  scheduleBrokenScan();
 });
 watch(() => frontmatter.value.itemId, () => {
   selectedId.value = '';
@@ -121,11 +136,12 @@ watch(() => frontmatter.value.itemId, () => {
   qcImageIndex.value = 0;
   failedImages.value = new Set();
   styleQuery.value = '';
-  if (typeof window !== 'undefined') nextTick(() => { loadQuery(); settleQcDeepLink(); });
+  if (typeof window !== 'undefined') nextTick(() => { loadQuery(); settleQcDeepLink(); scheduleBrokenScan(); });
 });
 onMounted(() => {
   loadQuery();
   nextTick(settleQcDeepLink);
+  scheduleBrokenScan();
   window.addEventListener('footwear:route-change', loadQuery);
 });
 onUnmounted(() => {
@@ -177,7 +193,7 @@ onUnmounted(() => {
         <p class="detail-price-note">Supplied starting reference · not a live quote.<br />Shipping, agent fees and any taxes are extra.</p>
         <div class="detail-qc-reference"><p class="detail-qc-label">{{ qcSummary(product.qc) }}</p><h2>QC references, kept on this page.</h2><p>{{ references.length ? 'Supplied against this parent item. Exact style, size and batch are not confirmed; these are not QC for your own order.' : 'No usable reference gallery is available. Check the source status below; listing photos are not order QC.' }}</p><a href="#item-qc">{{ references.length ? 'Inspect the supplied QC references ↓' : 'Read the QC reference status ↓' }}</a></div>
         <div class="detail-quick-facts"><span>{{ product.styleCount }} source styles</span><span>Stock unknown</span><span>{{ references.length ? `${references.length} parent QC references` : 'QC status below' }}</span></div>
-        <div class="detail-desktop-action"><a class="detail-primary" :href="primarySection">{{ references.length ? `View ${references.length} QC reference photos` : `Compare all ${styles.length} styles` }} <span aria-hidden="true">↓</span></a><p>Stay here to inspect the references, read the fit notes or compare another pair. <a class="detail-agent-shortcut" href="#item-destination">Ready for the agent link? Jump to it ↓</a></p></div>
+        <div class="detail-desktop-action"><a class="detail-primary" :href="primarySection">{{ references.length ? `View ${references.length} QC reference photos` : `Compare all ${styles.length} styles` }} <span aria-hidden="true">↓</span></a><a v-if="outbound" class="detail-buy-now" data-buy-now="true" :href="outbound" target="_blank" :rel="productRel">Buy Now <span aria-hidden="true">↗</span></a><p>Buy Now opens the Oopbuy item page in a new tab. Confirm the style, size and current price there before paying.</p></div>
         <nav class="detail-section-links" aria-label="On this item page"><a href="#item-styles">Compare styles ↓</a><a href="#item-sizing">Size notes ↓</a><a href="#related-shoes">Similar footwear ↓</a></nav>
       </div>
     </div>
@@ -217,9 +233,9 @@ onUnmounted(() => {
     </section>
 
     <div class="detail-community"><div><h2>A question before you decide?</h2><p>Keep reading the first-order notes here. For a product search or after-sales discussion, <a :href="discord" target="_blank" :rel="communityRel">Discord is an optional community help link ↗</a>, not official Oopbuy support.</p></div><a :href="readingHref('/guide')">Read the buying guide →</a></div>
-    <section id="item-destination" class="detail-section detail-final-step" aria-labelledby="item-destination-title"><p class="detail-kicker">05 / OPTIONAL FINAL STEP</p><h2 id="item-destination-title">Ready to open the agent?</h2><p>You are viewing <b>{{ product.name }} · {{ current.styleLabel }}</b>. This is an external Oopbuy item page, not a checkout on this site. Confirm the style, size, current price and terms again there. All sibling styles share this same destination; no QC availability is promised.</p><a v-if="outbound" class="detail-outbound" data-final-agent-link="true" :href="outbound" target="_blank" :rel="productRel">Open this exact item on Oopbuy <span aria-hidden="true">↗</span></a><a class="detail-final-continue" :href="categoryHref">Not ready? Keep comparing footwear here →</a></section>
+    <section id="item-destination" class="detail-section detail-final-step" aria-labelledby="item-destination-title"><p class="detail-kicker">05 / OPTIONAL FINAL STEP</p><h2 id="item-destination-title">Ready to open the agent?</h2><p>You are viewing <b>{{ product.name }} · {{ current.styleLabel }}</b>. This is an external Oopbuy item page, not a checkout on this site. Confirm the style, size, current price and terms again there. All sibling styles share this same destination; no QC availability is promised.</p><a v-if="outbound" class="detail-outbound" data-final-agent-link="true" :href="outbound" target="_blank" :rel="productRel">Buy Now <span aria-hidden="true">↗</span></a><a class="detail-final-continue" :href="categoryHref">Not ready? Keep comparing footwear here →</a></section>
     <div class="detail-disclosure"><p><template v-if="dataset.release.mode !== 'active'">Draft data preview. Public display permission is unconfirmed. </template>Listing images and supplied QC references are labelled separately. QC references are not independently verified or specific to your order. Stock and authenticity are not verified. USD uses the supplied undated 1 USD = 7.25 CNY reference rate. This independent site does not sell items or handle orders, payments or returns.</p><a href="/style-preview">Return to the shoe index →</a></div>
-    <div class="detail-mobile-action"><div><strong>{{ referencePrice(current.price) }}</strong><span>{{ current.styleLabel }} · reference only</span></div><a :href="primarySection">{{ references.length ? 'View QC photos ↓' : 'Compare styles ↓' }}</a></div>
+    <div class="detail-mobile-action"><div><strong>{{ referencePrice(current.price) }}</strong><span>{{ current.styleLabel }} · reference only</span></div><a class="detail-mobile-qc" :href="primarySection">{{ references.length ? 'View QC photos ↓' : 'Compare styles ↓' }}</a><a v-if="outbound" class="detail-buy-now-mobile" data-buy-now="true" :href="outbound" target="_blank" :rel="productRel">Buy Now <span aria-hidden="true">↗</span></a></div>
     <dialog ref="dialog" class="detail-lightbox" :aria-label="isQcImage ? 'Enlarged parent-item QC reference' : 'Enlarged source listing image'"><button type="button" class="detail-lightbox-close" @click="dialog.close()">Close ×</button><img v-if="currentImage && !failedImages.has(currentImage)" :src="currentImage" :alt="`${currentImageAlt}; enlarged view`" referrerpolicy="no-referrer" @error="imageFailed($event.target.currentSrc || $event.target.src)" /><p v-if="isQcImage">{{ product.name }} · QC reference {{ qcImageIndex + 1 }} · Parent item only. Style, size and batch not confirmed. Not QC for your own order.</p><p v-else>{{ product.name }} · {{ current.styleLabel }} · Source listing image, not verified QC.</p></dialog>
   </section>
 </template>
@@ -275,7 +291,7 @@ onUnmounted(() => {
 .detail-outbound { display: flex; justify-content: space-between; align-items: center; gap: 15px; min-height: 50px; padding: 14px 18px; background: var(--blue); color: white; font-size: 14px; font-weight: 600; }
 .detail-outbound:hover { background: var(--ink); }
 .detail-desktop-action > p { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.detail-primary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;padding:14px 18px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}.detail-primary:hover{background:var(--ink)}.detail-agent-shortcut{display:inline-flex;align-items:center;min-height:44px;color:var(--blue)}.detail-continue{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.detail-continue>a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);font-size:12px;color:var(--blue)}
+.detail-primary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;padding:14px 18px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}.detail-primary:hover{background:var(--ink)}.detail-buy-now{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:50px;margin-top:10px;padding:14px 18px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}.detail-buy-now:hover{background:var(--blue)}.detail-continue{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.detail-continue>a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);font-size:12px;color:var(--blue)}
 .detail-final-step{background:#eeede7;padding:26px;border:1px solid var(--line)}.detail-final-step>p:not(.detail-kicker){max-width:800px;font-size:13px;line-height:1.9;color:var(--muted);margin:18px 0}.detail-final-step .detail-outbound{max-width:480px;margin-top:18px}.detail-final-continue{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--blue);margin-top:12px}.detail-community p>a{text-decoration:underline;text-underline-offset:3px}
 .detail-section-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; border-top: 1px solid var(--line); }
 .detail-section-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; color: var(--blue); }
@@ -376,10 +392,12 @@ onUnmounted(() => {
   .detail-community > a { display: inline-block; margin-top: 20px; }
   .detail-disclosure { font-size: 12px; }
   .detail-mobile-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--line); padding: 12px 5% calc(12px + env(safe-area-inset-bottom,0px)); background: var(--paper); box-shadow: 0 -3px 12px #1617190a; }
-  .detail-mobile-action > div { display: flex; flex-direction: column; min-width: 0; max-width: 47%; }
+  .detail-mobile-action > div { display: flex; flex-direction: column; min-width: 0; max-width: 34%; }
   .detail-mobile-action strong { font-size: 15px; line-height: 1.5; }
   .detail-mobile-action > div > span { font-size: 10px; color: var(--muted); line-height: 1.5; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .detail-mobile-action > a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 14px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; }
+  .detail-mobile-action > a { display: flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap; min-height: 48px; padding: 12px 12px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; }
+  .detail-mobile-action > a.detail-buy-now-mobile { margin-left: 8px; background: var(--ink); }
+  @media(max-width:380px) { .detail-mobile-action > div { max-width: none; flex: 1 1 auto; } .detail-mobile-action > a { padding: 10px 6px; font-size: 11px; } .detail-mobile-action > a.detail-buy-now-mobile { margin-left: 6px; } .detail-mobile-action strong { font-size: 12px; white-space: nowrap; } .detail-mobile-action > div > span { display: none; } }
   :global(body:has(.shoe-detail)) { padding-bottom: calc(96px + env(safe-area-inset-bottom,0px)); }
 }
 @media(prefers-reduced-motion:reduce) { .shoe-detail { scroll-behavior: auto; } }

@@ -43,8 +43,8 @@ with sync_playwright() as p:
         actual = page.locator('.shoe-qc-thumbnails button').evaluate_all('(els)=>els.map(el=>el.dataset.qcUrl)')
         check(actual == qc['images'], product['name'] + ': exact three matched parent QC URLs')
         expect(page.locator('.detail-primary')).to_have_attribute('href', '#item-qc')
-        expect(page.locator('.detail-mobile-action a')).to_have_attribute('href', '#item-qc')
-        page.locator('.detail-mobile-action a').click()
+        expect(page.locator('.detail-mobile-action a.detail-mobile-qc')).to_have_attribute('href', '#item-qc')
+        page.locator('.detail-mobile-action a.detail-mobile-qc').click()
         check(urlsplit(page.url).fragment == 'item-qc', product['name'] + ': mobile QC action stays internal')
         ready(page)
         page.wait_for_function('''() => {const images=[...document.querySelectorAll('.shoe-qc-thumbnails img')];
@@ -66,7 +66,7 @@ with sync_playwright() as p:
         expect(page.locator('.shoe-qc-dialog')).not_to_be_visible()
         expect(page.locator('.shoe-qc-scope')).to_contain_text(card['styleLabel'])
         expect(page.locator('.shoe-qc-scope')).to_contain_text('have not been confirmed')
-        check(page.locator('a[href*="oopbuy.com/product/"]').count() == 1, product['name'] + ': only final agent outlet retained')
+        check(page.locator('a[href*="oopbuy.com/product/"]').count() == 3, product['name'] + ': hero/mobile Buy Now plus final agent outlet only')
         if len(own) > 1:
             page.locator('.detail-style-option[aria-pressed="false"]').first.click()
             check(page.locator('.shoe-qc-thumbnails button').evaluate_all('(els)=>els.map(el=>el.dataset.qcUrl)') == qc['images'],

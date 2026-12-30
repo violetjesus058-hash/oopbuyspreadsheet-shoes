@@ -75,14 +75,20 @@ with sync_playwright() as p:
     assert next_id is not None
     alternatives.first.click()
     expect(page.locator('.shoe-detail')).to_have_attribute('data-selected-style', next_id)
-    assert parse_qs(urlsplit(page.url).query)['style'] == [next_id]
+    assert not urlsplit(page.url).query and urlsplit(page.url).path.startswith('/shoes/')
     assert page.locator('.detail-outbound').get_attribute('href') == outbound_before
+    first_id = page.locator('.detail-style-option').first.get_attribute('data-style-id')
     page.reload(wait_until='domcontentloaded')
-    expect(page.locator('.shoe-detail')).to_have_attribute('data-selected-style', next_id)
+    expect(page.locator('.shoe-detail')).to_have_attribute('data-selected-style', first_id)
     assert page.locator('.detail-outbound').get_attribute('target') == '_blank'
     assert set((page.locator('.detail-outbound').get_attribute('rel') or '').split()) >= {'nofollow', 'sponsored', 'noopener', 'noreferrer'}
-    results['checks'].append('Card opens own internal parent detail and clicked style; switching/refresh preserve style and shared outbound')
+    results['checks'].append('Card opens own internal parent detail and clicked style; address bar stays short; shared outbound retained')
     page.locator('.detail-back').click()
+    expect(page.locator('.pilot-card')).to_have_count(24)
+    assert not urlsplit(page.url).query, 'Reloaded short link falls back to the unfiltered Style index'
+    page.locator('.pilot-filter-toggle').click()
+    page.locator('#full-pilot-brand').select_option(FILTER_BRAND)
+    page.get_by_role('button', name='Next →', exact=True).click()
     expect(page.locator('.pilot-card')).to_have_count(SECOND_PAGE_COUNT)
     expect(page.locator('#full-pilot-brand')).to_have_value(FILTER_BRAND)
     assert parse_qs(urlsplit(page.url).query).get('page') == ['2']
@@ -112,7 +118,8 @@ with sync_playwright() as p:
         no_overflow(page, f'Detail {width}px')
         if width <= 430:
             expect(page.locator('.detail-mobile-action')).to_be_visible()
-            tap_height(page.locator('.detail-mobile-action > a'), 'Mobile internal style comparison')
+            tap_height(page.locator('.detail-mobile-action > a').first, 'Mobile internal style comparison')
+            tap_height(page.locator('.detail-mobile-action > a.detail-buy-now-mobile'), 'Mobile hero Buy Now')
             page.evaluate('scrollTo(0,document.documentElement.scrollHeight)')
             footer = page.locator('.footer-bottom').bounding_box()
             action = page.locator('.detail-mobile-action').bounding_box()
@@ -149,12 +156,15 @@ with sync_playwright() as p:
     expect(page.locator('.shoe-detail')).not_to_have_attribute('data-product-id', 'wd_7874051689')
     results['checks'].append('Gallery thumbnails/lightbox work; related products are unique parents and navigate internally')
     # Deterministic fallback check: fail only source image requests on an isolated page, never change site data.
-    fallback_page = context.new_page()
+    fallback_context = browser.new_context(viewport={'width': 390, 'height': 844},
+                                           ignore_https_errors=True, reduced_motion='reduce')
+    fallback_page = fallback_context.new_page()
     fallback_page.route('https://si.geilicdn.com/**', lambda route: route.abort())
     fallback_page.goto(BASE + '/shoes/7874051689', wait_until='domcontentloaded')
     expect(fallback_page.locator('.detail-image-error')).to_be_visible()
     expect(fallback_page.get_by_role('button', name='Retry image ↻', exact=True)).to_be_visible()
     fallback_page.close()
+    fallback_context.close()
     page.goto(BASE + '/shoes/7874051689?style=' + next_id + '&from=https://example.com', wait_until='domcontentloaded')
     expect(page.locator('.shoe-detail')).to_have_attribute('data-selected-style', af1[0]['cardId'])
     expect(page.locator('.detail-back')).to_have_attribute('href', '/style-preview')

@@ -340,15 +340,15 @@ def test_parent(page, context, product, own, expected_qc, products_by_path, card
     # one (Yeezy), otherwise verify the correct shared-price sibling explicitly.
     alternative = next((candidate for candidate in own[1:] if price_strings(candidate) != price_strings(card)), own[1])
     before_style = photo_state(page)
-    expected_query = parse_qs(urlsplit(before_style['url']).query)
-    expected_query['style'] = [alternative['cardId']]
+    previous_url = urlsplit(before_style['url'])
+    check(not previous_url.query and previous_url.path == '/shoes/' + product['weidianId'],
+          label + ': address bar shows the short parent route', before_style['url'])
     page.locator(f'.detail-style-option[data-style-id="{alternative["cardId"]}"]').click()
     assert_style(page, product, alternative, label + ': sibling selected')
     current_url = urlsplit(page.url)
-    previous_url = urlsplit(before_style['url'])
     check(current_url.path == previous_url.path and current_url.fragment == previous_url.fragment
-          and parse_qs(current_url.query) == expected_query,
-          label + ': sibling click changes only the style query, preserves return route')
+          and not current_url.query,
+          label + ': sibling click keeps the short shareable URL')
     main_ready(page, images[2], label + ': QC remains selected across sibling change')
     expect(page.locator('.detail-image-tag')).to_have_text('QC REFERENCE 3 · PARENT ITEM')
     assert_pressed(page, 'qc', 2, label + ': retained QC selection')
