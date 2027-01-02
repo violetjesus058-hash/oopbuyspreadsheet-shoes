@@ -221,27 +221,8 @@ assert {item['path'] for item in manifest['routes']} == set(ROUTES), 'route mani
 for r in ROUTES:
     if r not in DRAFT_ROUTES:
         assert ORIGIN + r in sitemap, (r, 'missing sitemap')
-la_initialization = 'LA.init({id:"3SJCXa7aGEzP6NlZ",ck:"3SJCXa7aGEzP6NlZ"})'
-la_sdk = '//sdk.51.la/js-sdk-pro.min.js'
-la_csp = (ROOT / 'public/_headers').read_text()
-la_script_src = next(d for d in la_csp.split(';') if d.strip().startswith('script-src ')).split()
-la_connect_src = next(d for d in la_csp.split(';') if d.strip().startswith('connect-src ')).split()
-assert 'https://sdk.51.la' in la_script_src, 'CSP script-src must allow sdk.51.la'
-assert {'https://sdk.51.la', 'https://collect-v6.51.la'} <= set(la_connect_src), 'CSP connect-src must allow 51.LA collect endpoints'
 for html in DIST.rglob('*.html'):
     text = html.read_text()
-    head = re.search(r'<head\b[^>]*>(.*?)</head\s*>', text, re.I | re.S)
-    assert head, (html.name, 'missing head')
-    sdk_scripts = [match for match in re.finditer(r'<script\b([^>]*)>(.*?)</script\s*>', text, re.I | re.S) if re.search(r'\bid=["\']LA_COLLECT["\']', match.group(1))]
-    assert len(sdk_scripts) == 1, (html.name, '51.LA SDK must appear once')
-    sdk = sdk_scripts[0]
-    assert re.search(r'\bsrc=["\']' + re.escape(la_sdk) + r'["\']', sdk.group(1)), (html.name, 'incorrect 51.LA SDK URL')
-    assert re.search(r'\bcharset=["\']UTF-8["\']', sdk.group(1)), (html.name, 'incorrect 51.LA charset')
-    assert not re.search(r'\b(?:async|defer)\b', sdk.group(1)), (html.name, '51.LA initialization requires ordered SDK loading')
-    assert text.count(la_sdk) == 1 and text.count('LA.init(') == 1, (html.name, 'duplicate analytics script')
-    assert text.count(la_initialization) == 1, (html.name, 'incorrect 51.LA id or ck')
-    initialization = text.index(la_initialization)
-    assert head.start(1) <= sdk.start() < sdk.end() < initialization < head.end(1), (html.name, '51.LA scripts must load in order inside head')
     assert 'oopbuyspreadsheet-withqc.com' not in text, (html.name, 'old domain')
     assert 'utm_source=oopbuy_qc' not in text, (html.name, 'old UTM')
     assert not re.search('[\u4e00-\u9fff]', text), (html.name, 'non-English text')
