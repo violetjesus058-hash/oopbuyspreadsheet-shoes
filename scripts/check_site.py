@@ -223,6 +223,11 @@ for r in ROUTES:
         assert ORIGIN + r in sitemap, (r, 'missing sitemap')
 la_initialization = 'LA.init({id:"3SJCXa7aGEzP6NlZ",ck:"3SJCXa7aGEzP6NlZ"})'
 la_sdk = '//sdk.51.la/js-sdk-pro.min.js'
+la_csp = (ROOT / 'public/_headers').read_text()
+la_script_src = next(d for d in la_csp.split(';') if d.strip().startswith('script-src ')).split()
+la_connect_src = next(d for d in la_csp.split(';') if d.strip().startswith('connect-src ')).split()
+assert 'https://sdk.51.la' in la_script_src, 'CSP script-src must allow sdk.51.la'
+assert {'https://sdk.51.la', 'https://collect-v6.51.la'} <= set(la_connect_src), 'CSP connect-src must allow 51.LA collect endpoints'
 for html in DIST.rglob('*.html'):
     text = html.read_text()
     head = re.search(r'<head\b[^>]*>(.*?)</head\s*>', text, re.I | re.S)
