@@ -1,6 +1,6 @@
 # Oopbuy Spreadsheet Shoes — current requirements
 
-Current owner request (31 December 2026): add the supplied 51.LA SDK and initialization for id/ck `3SJCXa7aGEzP6NlZ` to the shared HTML head on every footwear page. Preserve the exact SDK URL, `LA_COLLECT` identifier and loading order; do not add a second tracker or claim dashboard delivery from source installation alone. Update the privacy disclosure to describe third-party analytics. This request authorizes the targeted GitHub source update, but does not activate daily release, advance the ledger or change other repositories. The pilot notes below describe earlier acceptance stages.
+Current owner clarification (2 January 2027): 51.LA id/ck `3SJCXa7aGEzP6NlZ` belongs to `oopbuyspreadsheet-withqc.com`, so the footwear head entry added on 31 December 2026 was removed. This footwear site must not use another site's tracking id. Re-add analytics only with the footwear site's own id/ck from the owner, using the same SDK URL, `LA_COLLECT` identifier and ordered, head-only loading. The pilot notes below describe earlier acceptance stages.
 
 The owner wants a staged product-release mechanism and a QC-intent-led browsing journey, on the footwear pilot only. This remains an unpublished review: no commit, push, live deployment or activation of recurring publication without the owner's review. Other repositories and `sites/` remain untouched. Current production build still points to an unrelated Litbuy site and must not be changed or used for footwear automation.
 

@@ -47,15 +47,6 @@ export default defineConfig({
     ["meta", { property: "og:image:alt", content: `${siteName} symbol` }],
     ["meta", { name: "twitter:card", content: "summary" }],
     ["meta", { name: "twitter:image", content: `${domain}/favicon.png` }],
-    [
-      "script",
-      {
-        charset: "UTF-8",
-        id: "LA_COLLECT",
-        src: "//sdk.51.la/js-sdk-pro.min.js",
-      },
-    ],
-    ["script", {}, 'LA.init({id:"3SJCXa7aGEzP6NlZ",ck:"3SJCXa7aGEzP6NlZ"})'],
   ],
   transformHead({ pageData, title, description }) {
     if (pageData.isNotFound || pageData.relativePath === "404.md") {

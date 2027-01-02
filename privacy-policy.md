@@ -12,7 +12,7 @@ This policy covers Oopbuy Spreadsheet Shoes, an independent educational and navi
 
 ## Information on this website
 
-You do not need an account to read the handbook. We do not provide an order form, payment form or customer account system. We use the third-party 51.LA analytics script to measure website visits. Loading this script sends a request to 51.LA, which may process browser and device information, the page URL, referrer, IP address and identifiers according to its own settings and privacy practices.
+You do not need an account to read the handbook. We do not provide an order form, payment form or customer account system. This site does not currently load third-party advertising or analytics scripts.
 
 Hosting and security providers may process normal request information, such as your IP address, browser type, requested page, request time and error information, to deliver and protect the site. Their processing and retention are governed by their own terms and applicable law. We do not sell personal information.
 
